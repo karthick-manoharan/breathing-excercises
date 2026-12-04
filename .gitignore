@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDEs & Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local Agent & Tooling State
+.agents/
+.vercel/
+
+# Dependencies & Build Artifacts
+node_modules/
+
+# Environment & Logs
+.env
+.env.*
+*.log

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Breathe" />
+    <title>Breathe</title>
+
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="app" class="app" data-state="setup">
+      <!-- 1. Setup State (Home) -->
+      <section
+        id="view-setup"
+        class="view view-setup"
+        aria-label="Breathing setup"
+      >
+        <header class="setup-header">
+          <h1 class="app-title">Breathe</h1>
+          <button
+            id="sound-toggle"
+            type="button"
+            class="icon-button"
+            aria-label="Toggle sound"
+            aria-pressed="true"
+            title="Sound on"
+          >
+            <svg
+              class="icon-sound icon-sound-on"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg
+              class="icon-sound icon-sound-off"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+        </header>
+
+        <div class="setup-body">
+          <div class="control-group">
+            <span class="group-label" id="pattern-group-label">Pattern</span>
+            <div
+              id="pattern-list"
+              class="pattern-list"
+              role="radiogroup"
+              aria-labelledby="pattern-group-label"
+            ></div>
+            <div
+              id="pattern-info"
+              class="pattern-info"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <div class="pattern-info-meta">
+                <span id="pattern-airway" class="pattern-airway"></span>
+                <span id="pattern-purpose" class="pattern-purpose"></span>
+              </div>
+              <p id="pattern-guidance" class="pattern-guidance"></p>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="group-label" id="duration-group-label">Duration</span>
+            <div
+              id="duration-list"
+              class="duration-list"
+              role="radiogroup"
+              aria-labelledby="duration-group-label"
+            ></div>
+          </div>
+        </div>
+
+        <footer class="setup-footer">
+          <button id="start-btn" type="button" class="primary-button">
+            Start
+          </button>
+        </footer>
+      </section>
+
+      <!-- 2. Active Session State -->
+      <section
+        id="view-active"
+        class="view view-active"
+        aria-label="Active breathing session"
+        hidden
+      >
+        <div class="active-top">
+          <span id="session-timer" class="session-timer" aria-live="off">03:00</span>
+        </div>
+
+        <div class="breathing-stage" aria-live="polite" aria-atomic="true">
+          <div class="breathing-halo" aria-hidden="true"></div>
+          <div id="breathing-circle" class="breathing-circle" aria-hidden="true"></div>
+          <p id="phase-label" class="phase-label">Inhale</p>
+        </div>
+
+        <div class="active-bottom">
+          <button id="end-btn" type="button" class="quiet-button">
+            End
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Quiet Completion State -->
+      <section
+        id="view-complete"
+        class="view view-complete"
+        aria-label="Session complete"
+        hidden
+      >
+        <div class="complete-content">
+          <div class="complete-mark" aria-hidden="true"></div>
+          <p id="completed-time" class="completed-time">3m 00s completed</p>
+        </div>
+
+        <footer class="complete-actions">
+          <a
+            id="save-health-link"
+            class="primary-button"
+            href="shortcuts://run-shortcut?name=LogBreath&amp;input=text&amp;text=180"
+          >
+            Save to Apple Health
+          </a>
+          <button id="done-btn" type="button" class="quiet-button">
+            Done
+          </button>
+        </footer>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
