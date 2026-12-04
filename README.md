@@ -2,6 +2,16 @@
 
 A minimalist, offline-first guided breathing Progressive Web App (PWA) built with zero dependencies and designed for OLED displays and iOS home-screen use.
 
+**Live App:** [breathe.karthick.page](https://breathe.karthick.page)
+
+## Preview
+
+<p align="center">
+  <img src="./screenshots/setup.png" alt="Breathe setup screen showing breathing patterns, technique guidance, and duration presets" width="280" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="./screenshots/session.png" alt="Breathe active session screen showing animated breathing circle and timer" width="280" />
+</p>
+
 ## Features
 
 - **4 Guided Breathing Patterns** with built-in airway cues and technique guidance:
